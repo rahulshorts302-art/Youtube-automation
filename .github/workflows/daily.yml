@@ -1,0 +1,39 @@
+
+name: Shera Bhai Daily Video
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 13 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  create-video:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install libraries
+        run: |
+          pip install -r requirements.txt
+
+      - name: Create Hindi video
+        run: |
+          python main.py
+
+      - name: Save generated video
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shera-Bhai-Short
+          path: output/shera_bhai_short.mp4
+          if-no-files-found: error
+          retention-days: 7
